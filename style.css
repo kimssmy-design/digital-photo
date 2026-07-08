@@ -455,17 +455,16 @@ canvas.sig-canvas {
 /* ── 하단 버튼 ── */
 .bottom-btn-area {
   position: fixed;
-  bottom: 0; left: 0; right: 0;
+  bottom: 0;
   background: var(--bg);
   border-top: 1px solid var(--border);
   padding: 12px 16px;
   display: flex;
   gap: 8px;
-  max-width: 480px;
-  margin: 0 auto;
+  z-index: 200;
+  width: min(480px, 100%);
   left: 50%;
   transform: translateX(-50%);
-  z-index: 200;
 }
 .btn-prev {
   flex: 0 0 64px;

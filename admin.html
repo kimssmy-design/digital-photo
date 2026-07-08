@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>캠페인 대시보드 - 관리자</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;900&display=swap');
+
+:root {
+  --primary: #2563EB;
+  --primary-h: #1D4ED8;
+  --bg: #F8FAFC;
+  --card: #FFFFFF;
+  --text: #1E293B;
+  --subtext: #64748B;
+  --border: #E2E8F0;
+  --success: #16A34A;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── 로그인 화면 ── */
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.login-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 40px 32px;
+  width: 100%;
+  max-width: 360px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  text-align: center;
+}
+.login-box .logo { font-size: 40px; margin-bottom: 12px; }
+.login-box h2 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.login-box p { font-size: 13px; color: var(--subtext); margin-bottom: 24px; }
+.login-box input {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-family: inherit;
+  margin-bottom: 12px;
+  outline: none;
+  text-align: center;
+  letter-spacing: 4px;
+}
+.login-box input:focus { border-color: var(--primary); }
+.login-btn {
+  width: 100%;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 13px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.login-btn:hover { background: var(--primary-h); }
+.login-error {
+  font-size: 12px;
+  color: #DC2626;
+  margin-top: 8px;
+  display: none;
+}
+
+/* ── 대시보드 ── */
+.dashboard { display: none; }
+
+.dash-header {
+  background: var(--primary);
+  color: white;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dash-header h1 { font-size: 16px; font-weight: 700; }
+.dash-header .logout-btn {
+  font-size: 12px;
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  border-radius: 6px;
+  padding: 5px 12px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.dash-body { max-width: 960px; margin: 0 auto; padding: 24px 20px; }
+
+/* ── 요약 카드 ── */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.summary-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.summary-card .s-num {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--primary);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.summary-card .s-label {
+  font-size: 12px;
+  color: var(--subtext);
+}
+
+/* ── 학년 탭 ── */
+.tab-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  padding: 7px 18px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--subtext);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+.tab-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+/* ── 새로고침 버튼 ── */
+.refresh-btn {
+  margin-left: auto;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--subtext);
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.refresh-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+/* ── 학생 카드 ── */
+.student-list { display: flex; flex-direction: column; gap: 10px; }
+.student-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.student-card-header {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+.student-card-header:hover { background: #F8FAFC; }
+.student-badge {
+  background: var(--primary);
+  color: white;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.student-name { font-size: 15px; font-weight: 700; flex: 1; }
+.student-time { font-size: 11px; color: var(--subtext); white-space: nowrap; }
+.student-sig-count {
+  font-size: 11px;
+  color: var(--success);
+  background: #F0FDF4;
+  border-radius: 5px;
+  padding: 2px 7px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.toggle-icon { font-size: 12px; color: var(--subtext); transition: transform 0.2s; }
+.toggle-icon.open { transform: rotate(180deg); }
+
+.student-card-body {
+  display: none;
+  padding: 0 16px 16px;
+  border-top: 1px solid var(--border);
+}
+.student-card-body.open { display: block; }
+
+/* 규칙 */
+.rules-section { margin-top: 12px; }
+.rules-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--subtext);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.rule-item {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  padding: 7px 10px;
+  background: #F8FAFC;
+  border-radius: 7px;
+  margin-bottom: 5px;
+  line-height: 1.5;
+}
+.rule-item .rn { color: var(--primary); font-weight: 700; flex-shrink: 0; }
+
+/* 서명 */
+.sig-section { margin-top: 12px; }
+.sig-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--subtext);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.sig-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.sig-item { text-align: center; }
+.sig-item .sig-name-role {
+  font-size: 11px;
+  color: var(--subtext);
+  margin-bottom: 3px;
+  font-weight: 600;
+}
+.sig-item img {
+  width: 100px;
+  height: 50px;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: white;
+}
+
+/* 체크 요약 */
+.check-summary {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--subtext);
+  background: #F8FAFC;
+  border-radius: 7px;
+  padding: 7px 10px;
+}
+.check-summary strong { color: var(--text); }
+
+/* 로딩 */
+.loading-msg {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--subtext);
+  font-size: 14px;
+}
+.loading-msg .spin {
+  display: inline-block;
+  width: 28px; height: 28px;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 12px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.empty-msg {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--subtext);
+  font-size: 14px;
+}
+.empty-msg .e-ico { font-size: 36px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+
+<!-- ══ 로그인 화면 ══ -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <div class="logo">🔐</div>
+    <h2>관리자 대시보드</h2>
+    <p>가족 스마트폰 다짐 캠페인</p>
+    <input type="password" id="pwInput" placeholder="비밀번호 입력" maxlength="20">
+    <button class="login-btn" id="loginBtn">로그인</button>
+    <div class="login-error" id="loginError">비밀번호가 올바르지 않습니다</div>
+  </div>
+</div>
+
+<!-- ══ 대시보드 ══ -->
+<div class="dashboard" id="dashboard">
+  <div class="dash-header">
+    <h1>📊 캠페인 대시보드</h1>
+    <button class="logout-btn" id="logoutBtn">로그아웃</button>
+  </div>
+
+  <div class="dash-body">
+
+    <!-- 요약 -->
+    <div class="summary-grid" id="summaryGrid">
+      <div class="summary-card">
+        <div class="s-num" id="totalCount">-</div>
+        <div class="s-label">전체 참여</div>
+      </div>
+      <div class="summary-card">
+        <div class="s-num" id="grade1Count">-</div>
+        <div class="s-label">1학년</div>
+      </div>
+      <div class="summary-card">
+        <div class="s-num" id="grade2Count">-</div>
+        <div class="s-label">2학년</div>
+      </div>
+      <div class="summary-card">
+        <div class="s-num" id="grade3Count">-</div>
+        <div class="s-label">3학년</div>
+      </div>
+    </div>
+
+    <!-- 탭 + 새로고침 -->
+    <div class="tab-bar">
+      <button class="tab-btn active" data-grade="all">전체</button>
+      <button class="tab-btn" data-grade="1">1학년</button>
+      <button class="tab-btn" data-grade="2">2학년</button>
+      <button class="tab-btn" data-grade="3">3학년</button>
+      <button class="refresh-btn" id="refreshBtn">🔄 새로고침</button>
+    </div>
+
+    <!-- 명단 -->
+    <div id="studentList">
+      <div class="loading-msg">
+        <div class="spin"></div><br>데이터 불러오는 중...
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+<script src="firebase.js"></script>
+
+<script>
+// ══ 비밀번호 설정 (여기서 변경하세요) ══
+const ADMIN_PASSWORD = '1234';
+
+// ══ 로그인 ══
+let currentGrade = 'all';
+let allData = [];
+
+document.getElementById('loginBtn').addEventListener('click', tryLogin);
+document.getElementById('pwInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') tryLogin();
+});
+
+function tryLogin() {
+  const pw = document.getElementById('pwInput').value;
+  if (pw === ADMIN_PASSWORD) {
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('dashboard').style.display = 'block';
+    loadData();
+  } else {
+    document.getElementById('loginError').style.display = 'block';
+    document.getElementById('pwInput').value = '';
+  }
+}
+
+document.getElementById('logoutBtn').addEventListener('click', () => {
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('dashboard').style.display = 'none';
+  document.getElementById('pwInput').value = '';
+});
+
+// ══ 탭 ══
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentGrade = btn.dataset.grade;
+    renderList();
+  });
+});
+
+// ══ 새로고침 ══
+document.getElementById('refreshBtn').addEventListener('click', loadData);
+
+// ══ 데이터 로드 ══
+async function loadData() {
+  document.getElementById('studentList').innerHTML = `
+    <div class="loading-msg"><div class="spin"></div><br>데이터 불러오는 중...</div>`;
+  try {
+    const snap = await db.collection('pledges').orderBy('createdAt', 'desc').get();
+    allData = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    updateSummary();
+    renderList();
+  } catch (err) {
+    document.getElementById('studentList').innerHTML = `
+      <div class="empty-msg"><div class="e-ico">⚠️</div><p>데이터를 불러올 수 없어요.<br>${err.message}</p></div>`;
+  }
+}
+
+// ══ 요약 카드 ══
+function updateSummary() {
+  document.getElementById('totalCount').textContent = allData.length;
+  document.getElementById('grade1Count').textContent = allData.filter(d => String(d.student?.grade) === '1').length;
+  document.getElementById('grade2Count').textContent = allData.filter(d => String(d.student?.grade) === '2').length;
+  document.getElementById('grade3Count').textContent = allData.filter(d => String(d.student?.grade) === '3').length;
+}
+
+// ══ 명단 렌더 ══
+function renderList() {
+  const filtered = currentGrade === 'all'
+    ? allData
+    : allData.filter(d => String(d.student?.grade) === currentGrade);
+
+  const list = document.getElementById('studentList');
+
+  if (filtered.length === 0) {
+    list.innerHTML = `<div class="empty-msg"><div class="e-ico">📭</div><p>아직 참여한 학생이 없어요</p></div>`;
+    return;
+  }
+
+  list.innerHTML = `<div class="student-list">${filtered.map((d, i) => renderCard(d, i)).join('')}</div>`;
+
+  // 접기/펼치기
+  document.querySelectorAll('.student-card-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const body = header.nextElementSibling;
+      const icon = header.querySelector('.toggle-icon');
+      body.classList.toggle('open');
+      icon.classList.toggle('open');
+    });
+  });
+}
+
+// ══ 학생 카드 ══
+function renderCard(d, i) {
+  const s = d.student || {};
+  const rules = d.rules || ['', ''];
+  const sigs = d.signatures || [];
+  const checks = d.checks || {};
+  const totalChecks = (checks.student?.length || 0) + (checks.parents?.length || 0) + (checks.siblings?.length || 0);
+
+  const timeStr = d.createdAt?.toDate
+    ? d.createdAt.toDate().toLocaleString('ko-KR', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+    : '시간 정보 없음';
+
+  const sigImgs = sigs.map(sig => `
+    <div class="sig-item">
+      <div class="sig-name-role">${sig.name || ''} (${sig.role || ''})</div>
+      <img src="${sig.dataUrl || ''}" alt="${sig.name} 서명">
+    </div>`).join('');
+
+  return `
+    <div class="student-card">
+      <div class="student-card-header">
+        <span class="student-badge">${s.grade || '-'}학년 ${s.classNum || '-'}반 ${s.number || '-'}번</span>
+        <span class="student-name">${s.name || '이름 없음'}</span>
+        <span class="student-sig-count">서명 ${sigs.length}명</span>
+        <span class="student-time">${timeStr}</span>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="student-card-body">
+        <div class="check-summary">
+          체크리스트: <strong>총 ${totalChecks}개</strong> 체크
+          (학생 ${checks.student?.length || 0}개 · 부모님 ${checks.parents?.length || 0}개${checks.hasSiblings ? ` · 형제자매 ${checks.siblings?.length || 0}개` : ''})
+        </div>
+        <div class="rules-section">
+          <div class="rules-title">📜 가족 규칙</div>
+          <div class="rule-item"><span class="rn">①</span>${rules[0] || '미입력'}</div>
+          <div class="rule-item"><span class="rn">②</span>${rules[1] || '미입력'}</div>
+        </div>
+        ${sigs.length > 0 ? `
+        <div class="sig-section">
+          <div class="sig-title">✍️ 서명</div>
+          <div class="sig-grid">${sigImgs}</div>
+        </div>` : ''}
+      </div>
+    </div>`;
+}
+</script>
+</body>
+</html>

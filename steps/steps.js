@@ -5,13 +5,11 @@
 // ── 앱 전체 상태 ──────────────────────────────
 const state = {
   currentStep: 1,
-  totalSteps: 7,
+  totalSteps: 6,
   student: { grade: '', classNum: '', number: '', name: '' },
   checks: { student: [], parents: [], siblings: [], hasSiblings: false },
   rules: ['', ''],
   signatures: [],   // [{ name, role, dataUrl }]
-  photoFile: null,
-  photoUrl: '',     // Firebase Storage URL
 };
 
 // ── 유틸 ──────────────────────────────────────
@@ -47,7 +45,7 @@ function goToStep(n) {
 
   // 단계별 렌더
   if (n === 3) renderAdvice();
-  if (n === 7) renderDone();
+  if (n === 6) renderDone();
 }
 
 // ── STEP 1: 학생 정보 ─────────────────────────
@@ -291,88 +289,7 @@ function validateStep5() {
   return true;
 }
 
-// ── STEP 6: 사진 업로드 ──────────────────────
-function initStep6() {
-  const area = document.getElementById('photoUploadArea');
-  const input = document.getElementById('photoInput');
-  const cameraInput = document.getElementById('cameraInput');
 
-  area.addEventListener('click', () => input.click());
-  document.getElementById('btnGallery').addEventListener('click', () => input.click());
-  document.getElementById('btnCamera').addEventListener('click', () => cameraInput.click());
-
-  input.addEventListener('change', e => handlePhoto(e.target.files[0]));
-  cameraInput.addEventListener('change', e => handlePhoto(e.target.files[0]));
-
-  // 드래그앤드롭
-  area.addEventListener('dragover', e => { e.preventDefault(); area.classList.add('drag-over'); });
-  area.addEventListener('dragleave', () => area.classList.remove('drag-over'));
-  area.addEventListener('drop', e => { e.preventDefault(); area.classList.remove('drag-over'); handlePhoto(e.dataTransfer.files[0]); });
-}
-
-function handlePhoto(file) {
-  if (!file || !file.type.startsWith('image/')) { showToast('이미지 파일을 선택해주세요'); return; }
-  if (file.size > 10 * 1024 * 1024) { showToast('10MB 이하 사진만 가능해요'); return; }
-  state.photoFile = file;
-  const reader = new FileReader();
-  reader.onload = e => {
-    const preview = document.getElementById('photoPreview');
-    preview.querySelector('img').src = e.target.result;
-    preview.style.display = 'block';
-    document.getElementById('photoUploadArea').style.display = 'none';
-  };
-  reader.readAsDataURL(file);
-}
-
-// ── STEP 7: 완료 렌더링 ──────────────────────
-function renderDone() {
-  const { grade, classNum, number, name } = state.student;
-  document.getElementById('doneStudentInfo').textContent = `${grade}학년 ${classNum}반 ${number}번 ${name}`;
-  document.getElementById('doneCheckCount').textContent =
-    state.checks.student.length + state.checks.parents.length + state.checks.siblings.length + '개';
-  document.getElementById('doneSigCount').textContent = state.signatures.length + '명';
-  document.getElementById('donePhoto').textContent = state.photoUrl ? '완료' : '건너뜀';
-}
-
-// ── 제출 ──────────────────────────────────────
-async function submitPledge() {
-  showLoading(true, '서명 데이터 저장 중...');
-
-  state.signatures = collectSignatures();
-
-  // 사진 업로드
-  let photoUrl = '';
-  if (state.photoFile) {
-    showLoading(true, '사진 업로드 중...');
-    const result = await uploadPhoto(state.photoFile, state.student.name);
-    if (result.success) photoUrl = result.url;
-  }
-  state.photoUrl = photoUrl;
-
-  // Firestore 저장
-  showLoading(true, '데이터 저장 중...');
-  const payload = {
-    student: state.student,
-    checks: {
-      student: state.checks.student,
-      parents: state.checks.parents,
-      siblings: state.checks.hasSiblings ? state.checks.siblings : [],
-      hasSiblings: state.checks.hasSiblings,
-    },
-    rules: state.rules,
-    signatures: state.signatures.map(s => ({ name: s.name, role: s.role, dataUrl: s.dataUrl })),
-    photoUrl,
-  };
-
-  const result = await savePledge(payload);
-  showLoading(false);
-
-  if (result.success) {
-    goToStep(7);
-  } else {
-    showToast('저장 중 오류가 발생했어요. 다시 시도해주세요.');
-  }
-}
 
 // ── 다음 버튼 핸들러 ──────────────────────────
 function handleNext() {
@@ -380,7 +297,7 @@ function handleNext() {
   if (s === 1 && !validateStep1()) return;
   if (s === 4 && !validateStep4()) return;
   if (s === 5 && !validateStep5()) return;
-  if (s === 6) {
+  if (s === 5) {
     submitPledge();
     return;
   }
@@ -398,8 +315,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initStep2();
   initStep4();
   initStep5();
-  initStep6();
-
   document.getElementById('btnNext').addEventListener('click', handleNext);
   document.getElementById('btnPrev').addEventListener('click', handlePrev);
 });

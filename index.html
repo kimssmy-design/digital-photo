@@ -21,7 +21,7 @@
   <header class="app-header">
     <div class="header-top">
       <h1 id="headerTitle">학생 정보</h1>
-      <span class="step-indicator" id="stepIndicator">1 / 7</span>
+      <span class="step-indicator" id="stepIndicator">1 / 6</span>
     </div>
     <div class="progress-bar">
       <div class="progress-fill" id="progressFill" style="width:14%"></div>
@@ -209,41 +209,9 @@
   </section>
 
   <!-- ════════════════════════════════════════
-       STEP 6 : 사진 인증
+       STEP 6 : 완료
   ════════════════════════════════════════ -->
   <section class="step-page" id="step6">
-    <div class="card" style="background:#F8FAFC;margin-bottom:12px;">
-      <p style="font-size:13px;color:var(--subtext);line-height:1.7;">
-        📸 가족이 함께 찍은 사진을 올려주세요!<br>
-        인증서에 활용됩니다. (선택 사항)
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="photo-upload-area" id="photoUploadArea">
-        <div class="upload-icon">🤳</div>
-        <p>여기를 눌러 사진을 선택하세요</p>
-        <small>JPG, PNG · 최대 10MB</small>
-      </div>
-      <div class="photo-preview" id="photoPreview">
-        <img src="" alt="가족 사진 미리보기">
-      </div>
-      <div class="photo-btn-row">
-        <button class="photo-btn primary" id="btnCamera">📷 카메라로 찍기</button>
-        <button class="photo-btn secondary" id="btnGallery">🖼️ 갤러리에서 선택</button>
-      </div>
-      <input type="file" id="photoInput" accept="image/*" style="display:none">
-      <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none">
-      <p style="font-size:11px;color:#CBD5E1;text-align:center;margin-top:10px;">
-        ※ 사진은 캠페인 인증 목적으로만 사용됩니다
-      </p>
-    </div>
-  </section>
-
-  <!-- ════════════════════════════════════════
-       STEP 7 : 완료
-  ════════════════════════════════════════ -->
-  <section class="step-page" id="step7">
     <div class="done-wrap">
       <div class="done-emoji">🎊</div>
       <h2>다짐 완료!</h2>
@@ -269,10 +237,6 @@
         <div class="done-summary-item">
           <span class="di-icon">✍️</span>
           <span>가족 서명 <strong id="doneSigCount"></strong> 완료</span>
-        </div>
-        <div class="done-summary-item">
-          <span class="di-icon">📸</span>
-          <span>사진 인증 <strong id="donePhoto"></strong></span>
         </div>
       </div>
 
