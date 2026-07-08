@@ -313,6 +313,34 @@ function validateStep5() {
   return true;
 }
 
+// ── 제출 ──────────────────────────────────────
+async function submitPledge() {
+  showLoading(true, '저장 중...');
+
+  state.signatures = collectSignatures();
+
+  const payload = {
+    student: state.student,
+    checks: {
+      student: state.checks.student,
+      parents: state.checks.parents,
+      siblings: state.checks.hasSiblings ? state.checks.siblings : [],
+      hasSiblings: state.checks.hasSiblings,
+    },
+    rules: state.rules,
+    signatures: state.signatures.map(s => ({ name: s.name, role: s.role, dataUrl: s.dataUrl })),
+  };
+
+  const result = await savePledge(payload);
+  showLoading(false);
+
+  if (result.success) {
+    goToStep(6);
+  } else {
+    showToast('저장 중 오류가 발생했어요. 다시 시도해주세요.');
+  }
+}
+
 
 
 // ── 다음 버튼 핸들러 ──────────────────────────
