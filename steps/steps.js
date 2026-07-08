@@ -222,34 +222,35 @@ function initCanvas(canvasId) {
   const canvas = document.getElementById(canvasId);
   const ctx = canvas.getContext('2d');
 
-  // 실제 픽셀 크기 맞추기
+  // CSS 크기에 맞춰 캔버스 픽셀 크기 설정 (scale 없이 1:1)
   function resize() {
     const rect = canvas.getBoundingClientRect();
-    canvas.width = rect.width * window.devicePixelRatio;
-    canvas.height = rect.height * window.devicePixelRatio;
-    ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+    canvas.width = rect.width;
+    canvas.height = rect.height;
     ctx.strokeStyle = '#1E293B';
     ctx.lineWidth = 2.5;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
   }
-  resize();
+  // DOM 렌더 완료 후 크기 확정
+  requestAnimationFrame(resize);
 
   let drawing = false;
-  let lastX = 0, lastY = 0;
 
   function getPos(e) {
     const rect = canvas.getBoundingClientRect();
     const src = e.touches ? e.touches[0] : e;
-    return { x: src.clientX - rect.left, y: src.clientY - rect.top };
+    return {
+      x: src.clientX - rect.left,
+      y: src.clientY - rect.top
+    };
   }
 
   canvas.addEventListener('pointerdown', e => {
     drawing = true;
     const p = getPos(e);
-    lastX = p.x; lastY = p.y;
     ctx.beginPath();
-    ctx.moveTo(lastX, lastY);
+    ctx.moveTo(p.x, p.y);
     e.preventDefault();
   });
   canvas.addEventListener('pointermove', e => {
@@ -257,11 +258,11 @@ function initCanvas(canvasId) {
     const p = getPos(e);
     ctx.lineTo(p.x, p.y);
     ctx.stroke();
-    lastX = p.x; lastY = p.y;
     e.preventDefault();
   });
   canvas.addEventListener('pointerup', () => { drawing = false; });
   canvas.addEventListener('pointerleave', () => { drawing = false; });
+  canvas.addEventListener('pointercancel', () => { drawing = false; });
 }
 
 function collectSignatures() {
