@@ -45,6 +45,7 @@ function goToStep(n) {
 
   // 단계별 렌더
   if (n === 3) renderAdvice();
+  if (n === 5) reinitFirstCanvas(); // step5 진입 시 첫 번째 캔버스 크기 재초기화
   if (n === 6) renderDone();
 }
 
@@ -180,6 +181,24 @@ function validateStep4() {
   return true;
 }
 
+// ── STEP 5: 첫 번째 캔버스 재초기화 (step5 진입 시 display:none 문제 해결) ──
+function reinitFirstCanvas() {
+  const firstCanvas = document.getElementById('sig_1_canvas');
+  if (!firstCanvas) return;
+  const wrap = firstCanvas.closest('.sig-canvas-wrap');
+  if (!wrap) return;
+  const w = wrap.offsetWidth;
+  if (w > 0 && firstCanvas.width !== w) {
+    firstCanvas.width = w;
+    firstCanvas.height = 100;
+    const ctx = firstCanvas.getContext('2d');
+    ctx.strokeStyle = '#1E293B';
+    ctx.lineWidth = 2.5;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+  }
+}
+
 // ── STEP 5: 서명 ──────────────────────────────
 let sigCount = 0;
 
@@ -222,18 +241,21 @@ function initCanvas(canvasId) {
   const canvas = document.getElementById(canvasId);
   const ctx = canvas.getContext('2d');
 
-  // CSS 크기에 맞춰 캔버스 픽셀 크기 설정 (scale 없이 1:1)
-  function resize() {
-    const rect = canvas.getBoundingClientRect();
-    canvas.width = rect.width;
-    canvas.height = rect.height;
-    ctx.strokeStyle = '#1E293B';
-    ctx.lineWidth = 2.5;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
+  // step5가 display:none일 때 getBoundingClientRect()는 0을 반환하므로
+  // pointerdown 시점에 크기를 체크해서 필요하면 그때 초기화
+  function ensureSize() {
+    if (canvas.width === 0 || canvas.height === 0) {
+      // 부모 wrap의 실제 너비로 설정
+      const wrap = canvas.closest('.sig-canvas-wrap');
+      const w = wrap ? wrap.offsetWidth : 300;
+      canvas.width = w;
+      canvas.height = 100;
+      ctx.strokeStyle = '#1E293B';
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+    }
   }
-  // DOM 렌더 완료 후 크기 확정
-  requestAnimationFrame(resize);
 
   let drawing = false;
 
@@ -247,6 +269,7 @@ function initCanvas(canvasId) {
   }
 
   canvas.addEventListener('pointerdown', e => {
+    ensureSize();
     drawing = true;
     const p = getPos(e);
     ctx.beginPath();
