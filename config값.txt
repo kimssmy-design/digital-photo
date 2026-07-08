@@ -1,0 +1,8 @@
+const firebaseConfig = {
+  apiKey: "AIzaSyBSm3aBMYid9E5nip3X2YRU3Tgh5nRLMMY",
+  authDomain: "school-digital-ethics.firebaseapp.com",
+  projectId: "school-digital-ethics",
+  storageBucket: "school-digital-ethics.firebasestorage.app",
+  messagingSenderId: "896537645274",
+  appId: "1:896537645274:web:3eb6d5dde5304b7c8995e3"
+};

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#2563EB">
+<title>가족 스마트폰 사용 다짐 캠페인</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- Firebase SDK (compat 방식) -->
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-storage-compat.js"></script>
+</head>
+<body>
+
+<div class="app-wrap">
+
+  <!-- ── 헤더 ── -->
+  <header class="app-header">
+    <div class="header-top">
+      <h1 id="headerTitle">학생 정보</h1>
+      <span class="step-indicator" id="stepIndicator">1 / 7</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width:14%"></div>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════════════
+       STEP 1 : 학생 정보
+  ════════════════════════════════════════ -->
+  <section class="step-page active" id="step1">
+    <div class="card" style="text-align:center;padding:24px 16px 20px;margin-bottom:16px;">
+      <div style="font-size:48px;margin-bottom:10px;">📱</div>
+      <h2 style="font-size:18px;font-weight:900;margin-bottom:6px;">가족 스마트폰<br>사용 다짐 캠페인</h2>
+      <p style="font-size:13px;color:var(--subtext);line-height:1.6;">
+        가족이 함께 스마트폰 사용 습관을 돌아보고<br>
+        건강한 디지털 생활을 약속하는 시간입니다 🤝
+      </p>
+    </div>
+
+    <div class="card">
+      <p class="sec-title">👤 학생 정보를 입력해주세요</p>
+
+      <div class="field-group">
+        <div class="field-label">학년</div>
+        <select id="grade">
+          <option value="">선택</option>
+          <option value="1">1학년</option>
+          <option value="2">2학년</option>
+          <option value="3">3학년</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">반 / 번호</div>
+        <div class="field-row">
+          <input type="number" id="classNum" placeholder="반" min="1" max="20">
+          <input type="number" id="number" placeholder="번호" min="1" max="40">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">이름</div>
+        <input type="text" id="name" placeholder="홍길동">
+      </div>
+    </div>
+
+    <div class="card" style="background:#EFF6FF;border-color:#BFDBFE;">
+      <p style="font-size:13px;color:#1D4ED8;line-height:1.7;">
+        💡 이 활동은 <strong>가족 모두가 함께</strong> 참여해요.<br>
+        각 단계를 가족과 함께 읽으며 진행해 주세요!
+      </p>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       STEP 2 : 체크리스트
+  ════════════════════════════════════════ -->
+  <section class="step-page" id="step2">
+    <div class="card" style="background:#F8FAFC;margin-bottom:16px;">
+      <p style="font-size:13px;color:var(--subtext);line-height:1.7;">
+        📋 <strong>솔직하게</strong> 해당되는 항목을 체크해주세요.<br>
+        체크 결과를 바탕으로 우리 가족 맞춤 조언을 드릴게요!
+      </p>
+    </div>
+
+    <!-- 학생 -->
+    <div class="card">
+      <div class="person-section">
+        <div class="person-badge">🧒 학생 체크</div>
+        <div class="check-item" data-group="student" data-idx="0"><div class="check-box"></div><span class="check-text">식사 중에도 스마트폰을 본다</span></div>
+        <div class="check-item" data-group="student" data-idx="1"><div class="check-box"></div><span class="check-text">잠들기 직전까지 스마트폰을 사용한다</span></div>
+        <div class="check-item" data-group="student" data-idx="2"><div class="check-box"></div><span class="check-text">가족이 말을 걸어도 폰을 보며 대답한다</span></div>
+        <div class="check-item" data-group="student" data-idx="3"><div class="check-box"></div><span class="check-text">하루 스마트폰 사용 시간이 3시간 이상이다</span></div>
+        <div class="check-item" data-group="student" data-idx="4"><div class="check-box"></div><span class="check-text">스마트폰 없이 1시간 이상 있기가 힘들다</span></div>
+        <div class="check-item" data-group="student" data-idx="5"><div class="check-box"></div><span class="check-text">공부 중에 스마트폰을 자꾸 확인한다</span></div>
+        <div class="check-item" data-group="student" data-idx="6"><div class="check-box"></div><span class="check-text">스마트폰을 보다가 약속한 시간을 넘긴 적이 있다</span></div>
+        <div class="check-item" data-group="student" data-idx="7"><div class="check-box"></div><span class="check-text">화장실에도 스마트폰을 가지고 들어간다</span></div>
+      </div>
+    </div>
+
+    <!-- 부모님 -->
+    <div class="card">
+      <div class="person-section">
+        <div class="person-badge">👨‍👩‍👧 부모님 체크</div>
+        <div class="check-item" data-group="parents" data-idx="0"><div class="check-box"></div><span class="check-text">식사 중에도 스마트폰을 본다</span></div>
+        <div class="check-item" data-group="parents" data-idx="1"><div class="check-box"></div><span class="check-text">아이와 대화 중 스마트폰을 확인한다</span></div>
+        <div class="check-item" data-group="parents" data-idx="2"><div class="check-box"></div><span class="check-text">잠들기 직전까지 스마트폰을 사용한다</span></div>
+        <div class="check-item" data-group="parents" data-idx="3"><div class="check-box"></div><span class="check-text">아이에게 폰 그만 보라고 하면서 나는 보고 있다</span></div>
+        <div class="check-item" data-group="parents" data-idx="4"><div class="check-box"></div><span class="check-text">하루 스마트폰 사용 시간이 3시간 이상이다</span></div>
+        <div class="check-item" data-group="parents" data-idx="5"><div class="check-box"></div><span class="check-text">운전 중 스마트폰을 확인한 적이 있다</span></div>
+        <div class="check-item" data-group="parents" data-idx="6"><div class="check-box"></div><span class="check-text">가족과 함께 있을 때 SNS나 영상을 본다</span></div>
+        <div class="check-item" data-group="parents" data-idx="7"><div class="check-box"></div><span class="check-text">취침 후에도 스마트폰 알림에 반응한다</span></div>
+      </div>
+    </div>
+
+    <!-- 형제자매 (토글) -->
+    <div class="card">
+      <div class="siblings-toggle" id="siblingsToggle">
+        <span>👧👦 형제자매가 있나요?</span>
+        <span class="toggle-btn" id="siblingsToggleBtn">추가하기 ▼</span>
+      </div>
+      <div class="siblings-section" id="siblingsSection">
+        <div class="person-badge">👧👦 형제자매 체크</div>
+        <div class="check-item" data-group="siblings" data-idx="0"><div class="check-box"></div><span class="check-text">식사 중에도 스마트폰을 본다</span></div>
+        <div class="check-item" data-group="siblings" data-idx="1"><div class="check-box"></div><span class="check-text">잠들기 직전까지 스마트폰을 사용한다</span></div>
+        <div class="check-item" data-group="siblings" data-idx="2"><div class="check-box"></div><span class="check-text">가족이 말을 걸어도 폰을 보며 대답한다</span></div>
+        <div class="check-item" data-group="siblings" data-idx="3"><div class="check-box"></div><span class="check-text">하루 스마트폰 사용 시간이 3시간 이상이다</span></div>
+        <div class="check-item" data-group="siblings" data-idx="4"><div class="check-box"></div><span class="check-text">형제자매와 같이 있어도 각자 폰만 본다</span></div>
+        <div class="check-item" data-group="siblings" data-idx="5"><div class="check-box"></div><span class="check-text">스마트폰 때문에 형제자매와 다툰 적이 있다</span></div>
+        <div class="check-item" data-group="siblings" data-idx="6"><div class="check-box"></div><span class="check-text">게임이나 영상 때문에 약속 시간을 어긴 적이 있다</span></div>
+        <div class="check-item" data-group="siblings" data-idx="7"><div class="check-box"></div><span class="check-text">게임이나 영상 시간 때문에 부모님께 혼난 적이 있다</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       STEP 3 : 조언 페이지
+  ════════════════════════════════════════ -->
+  <section class="step-page" id="step3">
+    <div class="card" style="margin-bottom:4px;">
+      <p class="sec-title">📊 우리 가족 스마트폰 진단 결과</p>
+    </div>
+
+    <!-- 레벨 배지 -->
+    <div class="level-badge" id="levelBadge"></div>
+
+    <!-- 조언 카드 목록 -->
+    <div id="adviceCards"></div>
+
+    <!-- 잘하고 있는 점 -->
+    <div class="good-section card">
+      <div class="good-title">🌟 우리 가족이 잘하고 있는 점</div>
+      <div id="goodCards"></div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       STEP 4 : 가족 규칙
+  ════════════════════════════════════════ -->
+  <section class="step-page" id="step4">
+    <div class="card" style="background:#F8FAFC;margin-bottom:12px;">
+      <p style="font-size:13px;color:var(--subtext);line-height:1.7;">
+        ✍️ 진단 결과를 바탕으로 <strong>우리 가족만의 규칙</strong> 2가지를 함께 정해보세요!
+      </p>
+    </div>
+
+    <div class="card">
+      <p class="sec-title">📜 우리 가족 스마트폰 규칙</p>
+
+      <div class="rule-input-wrap">
+        <div class="rule-num-label">규칙 ① *</div>
+        <textarea id="rule1" placeholder="예) 밤 10시 이후에는 스마트폰을 거실에 놓고 잔다"></textarea>
+      </div>
+
+      <div class="rule-input-wrap">
+        <div class="rule-num-label">규칙 ② *</div>
+        <textarea id="rule2" placeholder="예) 식사 시간에는 가족 모두 스마트폰을 식탁에 올려두지 않는다"></textarea>
+      </div>
+
+      <div class="card" style="background:#EFF6FF;border-color:#BFDBFE;margin-top:8px;box-shadow:none;">
+        <p style="font-size:12px;color:#1D4ED8;line-height:1.7;">
+          💡 <strong>규칙 예시</strong><br>
+          · 화장실 갈 때 스마트폰 두고 가기<br>
+          · 함께 있을 때 유튜브 혼자 보지 않기<br>
+          · 스마트폰 때문에 약속 시간 어기면 다음 날 30분 사용 금지<br>
+          · 잠자리에서 폰 충전 금지 (거실에서 충전)
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       STEP 5 : 가족 서명
+  ════════════════════════════════════════ -->
+  <section class="step-page" id="step5">
+    <div class="card" style="background:#F8FAFC;margin-bottom:12px;">
+      <p style="font-size:13px;color:var(--subtext);line-height:1.7;">
+        ✍️ 이름과 관계를 입력하고 손가락으로 서명해주세요.<br>
+        가족 모두가 참여할수록 더 의미 있어요!
+      </p>
+    </div>
+
+    <div id="sigContainer"></div>
+    <button class="add-sig-btn" id="addSigBtn">+ 가족 서명 추가하기</button>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       STEP 6 : 사진 인증
+  ════════════════════════════════════════ -->
+  <section class="step-page" id="step6">
+    <div class="card" style="background:#F8FAFC;margin-bottom:12px;">
+      <p style="font-size:13px;color:var(--subtext);line-height:1.7;">
+        📸 가족이 함께 찍은 사진을 올려주세요!<br>
+        인증서에 활용됩니다. (선택 사항)
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="photo-upload-area" id="photoUploadArea">
+        <div class="upload-icon">🤳</div>
+        <p>여기를 눌러 사진을 선택하세요</p>
+        <small>JPG, PNG · 최대 10MB</small>
+      </div>
+      <div class="photo-preview" id="photoPreview">
+        <img src="" alt="가족 사진 미리보기">
+      </div>
+      <div class="photo-btn-row">
+        <button class="photo-btn primary" id="btnCamera">📷 카메라로 찍기</button>
+        <button class="photo-btn secondary" id="btnGallery">🖼️ 갤러리에서 선택</button>
+      </div>
+      <input type="file" id="photoInput" accept="image/*" style="display:none">
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none">
+      <p style="font-size:11px;color:#CBD5E1;text-align:center;margin-top:10px;">
+        ※ 사진은 캠페인 인증 목적으로만 사용됩니다
+      </p>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       STEP 7 : 완료
+  ════════════════════════════════════════ -->
+  <section class="step-page" id="step7">
+    <div class="done-wrap">
+      <div class="done-emoji">🎊</div>
+      <h2>다짐 완료!</h2>
+      <p>
+        우리 가족의 스마트폰 다짐이<br>
+        성공적으로 등록되었어요.<br>
+        오늘부터 함께 실천해봐요! 💪
+      </p>
+
+      <div class="done-summary">
+        <div class="done-summary-item">
+          <span class="di-icon">👤</span>
+          <span id="doneStudentInfo"></span>
+        </div>
+        <div class="done-summary-item">
+          <span class="di-icon">✅</span>
+          <span>체크리스트 <strong id="doneCheckCount"></strong> 완료</span>
+        </div>
+        <div class="done-summary-item">
+          <span class="di-icon">📜</span>
+          <span>가족 규칙 2가지 등록 완료</span>
+        </div>
+        <div class="done-summary-item">
+          <span class="di-icon">✍️</span>
+          <span>가족 서명 <strong id="doneSigCount"></strong> 완료</span>
+        </div>
+        <div class="done-summary-item">
+          <span class="di-icon">📸</span>
+          <span>사진 인증 <strong id="donePhoto"></strong></span>
+        </div>
+      </div>
+
+      <div class="card" style="background:#EFF6FF;border-color:#BFDBFE;margin-top:16px;text-align:left;">
+        <p style="font-size:13px;color:#1D4ED8;line-height:1.7;">
+          🏆 인증서는 선생님께서<br>
+          별도로 제작하여 전달해 드립니다!
+        </p>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /app-wrap -->
+
+<!-- ── 하단 버튼 영역 ── -->
+<div class="bottom-btn-area">
+  <button class="btn-prev" id="btnPrev" style="display:none">← 이전</button>
+  <button class="btn-next" id="btnNext">다음 →</button>
+</div>
+
+<!-- 토스트 -->
+<div class="toast" id="toast"></div>
+
+<!-- 로딩 오버레이 -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <p>저장 중...</p>
+</div>
+
+<!-- 스크립트 -->
+<script src="firebase.js"></script>
+<script src="data/checklist.js"></script>
+<script src="steps/steps.js"></script>
+
+</body>
+</html>

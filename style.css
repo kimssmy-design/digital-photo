@@ -1,0 +1,539 @@
+/* =============================================
+   style.css — 공통 스타일
+   ============================================= */
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;900&display=swap');
+
+/* 변수 */
+:root {
+  --primary:    #2563EB;
+  --primary-h:  #1D4ED8;
+  --bg:         #F8FAFC;
+  --card:       #FFFFFF;
+  --text:       #1E293B;
+  --subtext:    #64748B;
+  --border:     #E2E8F0;
+  --success:    #16A34A;
+  --warn:       #D97706;
+  --danger:     #DC2626;
+  --radius:     12px;
+  --shadow:     0 2px 12px rgba(0,0,0,0.07);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── 레이아웃 ── */
+.app-wrap {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 0 80px;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ── 헤더 ── */
+.app-header {
+  background: var(--primary);
+  color: #fff;
+  padding: 20px 20px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.app-header .header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.app-header h1 {
+  font-size: 15px;
+  font-weight: 700;
+}
+.app-header .step-indicator {
+  font-size: 12px;
+  opacity: 0.85;
+  background: rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 2px 10px;
+}
+
+/* 진행 바 */
+.progress-bar {
+  height: 4px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: #fff;
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+/* ── 페이지(단계) ── */
+.step-page {
+  display: none;
+  padding: 20px 16px;
+  animation: fadeIn 0.25s ease;
+}
+.step-page.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── 카드 ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+
+/* ── 섹션 제목 ── */
+.sec-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ── 입력 필드 ── */
+.field-group { margin-bottom: 14px; }
+.field-label {
+  font-size: 12px;
+  color: var(--subtext);
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+.field-row { display: flex; gap: 8px; }
+input[type="text"], input[type="number"], textarea, select {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 13px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--card);
+  outline: none;
+  transition: border-color 0.2s;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--primary);
+}
+input::placeholder, textarea::placeholder { color: #CBD5E1; }
+
+/* ── 체크 항목 ── */
+.person-section { margin-bottom: 18px; }
+.person-badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  background: #EFF6FF;
+  border-radius: 6px;
+  padding: 4px 10px;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+  user-select: none;
+}
+.check-item:hover { border-color: var(--primary); background: #F8FAFF; }
+.check-item.checked {
+  border-color: var(--primary);
+  background: #EFF6FF;
+}
+.check-box {
+  width: 20px; height: 20px;
+  border: 2px solid var(--border);
+  border-radius: 5px;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+  font-size: 12px;
+  color: transparent;
+}
+.check-item.checked .check-box {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.check-item .check-text {
+  font-size: 14px;
+  color: var(--text);
+  flex: 1;
+}
+
+/* 형제자매 섹션 토글 */
+.siblings-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: #F8FAFC;
+  border: 1.5px dashed var(--border);
+  border-radius: 9px;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+.siblings-toggle span { font-size: 13px; color: var(--subtext); font-weight: 600; }
+.siblings-toggle .toggle-btn {
+  font-size: 11px;
+  color: var(--primary);
+  background: #EFF6FF;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-weight: 700;
+}
+.siblings-section { display: none; }
+.siblings-section.open { display: block; }
+
+/* ── 조언 카드 (Step 3) ── */
+.level-badge {
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.level-badge .level-emoji { font-size: 36px; margin-bottom: 6px; }
+.level-badge .level-label { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+.level-badge .level-msg { font-size: 13px; line-height: 1.6; }
+
+.advice-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+}
+.advice-card .a-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.advice-card .a-who {
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--primary);
+  border-radius: 4px;
+  padding: 2px 7px;
+}
+.advice-card .a-item-text { font-size: 13px; font-weight: 600; color: var(--text); }
+.advice-stat {
+  font-size: 12px;
+  color: var(--subtext);
+  background: #F8FAFC;
+  border-left: 3px solid var(--primary);
+  padding: 6px 10px;
+  border-radius: 0 6px 6px 0;
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+.advice-warn {
+  font-size: 12px;
+  color: #92400E;
+  background: #FFFBEB;
+  border-left: 3px solid var(--warn);
+  padding: 6px 10px;
+  border-radius: 0 6px 6px 0;
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+.advice-tip {
+  font-size: 12px;
+  color: #166534;
+  background: #F0FDF4;
+  border-left: 3px solid var(--success);
+  padding: 6px 10px;
+  border-radius: 0 6px 6px 0;
+  line-height: 1.5;
+}
+
+.good-section { margin-top: 16px; }
+.good-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--success);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.good-card {
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: #166534;
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+/* ── 규칙 입력 (Step 4) ── */
+.rule-input-wrap {
+  position: relative;
+  margin-bottom: 10px;
+}
+.rule-num-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 5px;
+}
+.rule-input-wrap textarea {
+  resize: none;
+  height: 64px;
+  font-size: 14px;
+}
+
+/* ── 서명 (Step 5) ── */
+.sig-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 10px;
+}
+.sig-card .sig-info-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.sig-card .sig-name-input { flex: 1.5; }
+.sig-card .sig-role-input { flex: 1; }
+.sig-canvas-wrap {
+  position: relative;
+  border: 1.5px dashed var(--border);
+  border-radius: 8px;
+  background: #FAFAFA;
+  overflow: hidden;
+}
+canvas.sig-canvas {
+  display: block;
+  width: 100%;
+  height: 100px;
+  cursor: crosshair;
+  touch-action: none;
+}
+.sig-clear-btn {
+  position: absolute;
+  top: 6px; right: 6px;
+  font-size: 10px;
+  color: var(--subtext);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 2px 7px;
+  cursor: pointer;
+}
+.add-sig-btn {
+  width: 100%;
+  border: 1.5px dashed var(--border);
+  background: transparent;
+  border-radius: var(--radius);
+  padding: 13px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.add-sig-btn:hover { background: #EFF6FF; border-color: var(--primary); }
+.remove-sig-btn {
+  font-size: 11px;
+  color: #DC2626;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  margin-left: auto;
+}
+
+/* ── 사진 업로드 (Step 6) ── */
+.photo-upload-area {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 32px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--card);
+  margin-bottom: 12px;
+}
+.photo-upload-area:hover, .photo-upload-area.drag-over {
+  border-color: var(--primary);
+  background: #EFF6FF;
+}
+.photo-upload-area .upload-icon { font-size: 40px; margin-bottom: 8px; }
+.photo-upload-area p { font-size: 14px; color: var(--subtext); }
+.photo-upload-area small { font-size: 11px; color: #CBD5E1; }
+.photo-preview {
+  width: 100%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: none;
+  margin-bottom: 12px;
+}
+.photo-preview img { width: 100%; display: block; max-height: 240px; object-fit: cover; }
+.photo-btn-row { display: flex; gap: 8px; }
+.photo-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+.photo-btn.primary { background: var(--primary); color: #fff; }
+.photo-btn.primary:hover { background: var(--primary-h); }
+.photo-btn.secondary { background: #F1F5F9; color: var(--text); border: 1px solid var(--border); }
+
+/* ── 완료 화면 ── */
+.done-wrap {
+  text-align: center;
+  padding: 32px 16px;
+}
+.done-wrap .done-emoji { font-size: 60px; margin-bottom: 16px; }
+.done-wrap h2 { font-size: 22px; font-weight: 900; margin-bottom: 8px; }
+.done-wrap p { font-size: 14px; color: var(--subtext); line-height: 1.7; margin-bottom: 20px; }
+.done-summary {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: left;
+}
+.done-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.done-summary-item:last-child { border-bottom: none; }
+.done-summary-item .di-icon { font-size: 16px; }
+
+/* ── 하단 버튼 ── */
+.bottom-btn-area {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 12px 16px;
+  display: flex;
+  gap: 8px;
+  max-width: 480px;
+  margin: 0 auto;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+}
+.btn-prev {
+  flex: 0 0 64px;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  color: var(--subtext);
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn-next {
+  flex: 1;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+.btn-next:hover { background: var(--primary-h); }
+.btn-next:disabled { background: #CBD5E1; cursor: not-allowed; }
+
+/* ── 토스트 메시지 ── */
+.toast {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text);
+  color: #fff;
+  font-size: 13px;
+  padding: 10px 20px;
+  border-radius: 20px;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; }
+
+/* ── 로딩 스피너 ── */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  display: none;
+}
+.loading-overlay.show { display: flex; }
+.spinner {
+  width: 40px; height: 40px;
+  border: 4px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 12px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-overlay p { font-size: 14px; color: var(--subtext); }
