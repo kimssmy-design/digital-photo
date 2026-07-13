@@ -390,127 +390,9 @@ body {
 </div>
 
 <!-- Firebase SDK -->
-<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js">
-
-// ══ 다짐서 새 창으로 열기 ══
-function openPledge(docId) {
-  const d = allData.find(x => x.id === docId);
-  if (!d) return;
-
-  const s = d.student || {};
-  const rules = d.rules || ['', ''];
-  const sigs = d.signatures || [];
-  const dateStr = d.createdAt?.toDate
-    ? d.createdAt.toDate().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' })
-    : new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' });
-
-  const sigBoxes = sigs.map(sig => `
-    <div class="sig-item">
-      <div class="sig-name-role">${sig.name || ''} (${sig.role || ''})</div>
-      <div class="sig-box"><img src="${sig.dataUrl || ''}" alt="서명"></div>
-      <div class="sig-label">서 명</div>
-    </div>`).join('');
-
-  const pledgeHTML = `<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<title>다짐서 - ${s.name || ''}</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap');
-*{margin:0;padding:0;box-sizing:border-box;}
-body{background:#e8e8e8;display:flex;justify-content:center;padding:30px;}
-.a4{width:210mm;min-height:297mm;background:#fff;position:relative;display:flex;flex-direction:column;align-items:center;padding:14mm 16mm 12mm;box-shadow:0 4px 24px rgba(0,0,0,0.15);}
-.border-outer{position:absolute;inset:6mm;border:2.5px solid #1a3a6e;pointer-events:none;}
-.border-inner{position:absolute;inset:8.5mm;border:1px solid #1a3a6e;pointer-events:none;}
-.corner{position:absolute;width:18px;height:18px;border-color:#1a3a6e;border-style:solid;}
-.corner.tl{top:5mm;left:5mm;border-width:3px 0 0 3px;}
-.corner.tr{top:5mm;right:5mm;border-width:3px 3px 0 0;}
-.corner.bl{bottom:5mm;left:5mm;border-width:0 0 3px 3px;}
-.corner.br{bottom:5mm;right:5mm;border-width:0 3px 3px 0;}
-.deco-top{width:100%;display:flex;align-items:center;gap:8px;margin-bottom:6mm;margin-top:2mm;}
-.deco-line{flex:1;height:1.5px;background:#1a3a6e;}
-.deco-diamond{width:8px;height:8px;background:#1a3a6e;transform:rotate(45deg);flex-shrink:0;}
-.deco-text{font-family:'Noto Sans KR',sans-serif;font-size:9px;font-weight:500;color:#1a3a6e;letter-spacing:3px;white-space:nowrap;}
-.school-area{text-align:center;margin-bottom:4mm;}
-.school-emblem{font-size:32px;margin-bottom:2px;}
-.school-name{font-family:'Noto Sans KR',sans-serif;font-size:11px;color:#555;letter-spacing:2px;}
-.main-title{font-family:'Noto Serif KR',serif;font-size:34px;font-weight:900;color:#1a3a6e;letter-spacing:10px;text-align:center;margin-bottom:1mm;}
-.sub-title{font-family:'Noto Sans KR',sans-serif;font-size:11px;color:#888;letter-spacing:4px;text-align:center;margin-bottom:6mm;}
-.divider{width:80%;display:flex;align-items:center;gap:6px;margin-bottom:6mm;}
-.divider .dl{flex:1;height:1px;background:#ccc;}
-.divider .dc{width:5px;height:5px;border:1.5px solid #1a3a6e;transform:rotate(45deg);}
-.student-info{font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#333;letter-spacing:1px;margin-bottom:7mm;text-align:center;}
-.student-info .gc{font-size:15px;font-weight:700;color:#1a3a6e;}
-.pledge-body{font-family:'Noto Serif KR',serif;font-size:12.5px;color:#222;line-height:2;text-align:center;margin-bottom:8mm;word-break:keep-all;}
-.pledge-body strong{color:#1a3a6e;font-weight:700;}
-.rules-wrap{width:90%;border:1px solid #c8d4e8;border-radius:4px;background:#f7f9fd;padding:6mm 8mm;margin-bottom:8mm;}
-.rules-label{font-family:'Noto Sans KR',sans-serif;font-size:10px;font-weight:700;color:#1a3a6e;letter-spacing:2px;text-align:center;margin-bottom:4mm;padding-bottom:3mm;border-bottom:1px solid #c8d4e8;}
-.rule-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:4mm;font-family:'Noto Serif KR',serif;font-size:13px;color:#222;line-height:1.6;}
-.rule-row:last-child{margin-bottom:0;}
-.rule-num{font-family:'Noto Sans KR',sans-serif;font-size:11px;font-weight:700;color:#1a3a6e;background:#dde6f5;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
-.date-area{font-family:'Noto Sans KR',sans-serif;font-size:12px;color:#555;letter-spacing:2px;margin-bottom:7mm;text-align:center;}
-.sig-area{width:90%;display:flex;justify-content:center;gap:16mm;margin-bottom:6mm;flex-wrap:wrap;}
-.sig-item{display:flex;flex-direction:column;align-items:center;gap:3mm;}
-.sig-name-role{font-family:'Noto Sans KR',sans-serif;font-size:11px;color:#555;letter-spacing:1px;}
-.sig-box{width:28mm;height:16mm;border-bottom:1.5px solid #333;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px;}
-.sig-box img{max-width:26mm;max-height:14mm;object-fit:contain;}
-.sig-label{font-family:'Noto Sans KR',sans-serif;font-size:10px;color:#999;}
-.deco-bottom{width:100%;display:flex;align-items:center;gap:8px;margin-top:auto;}
-.print-btn{position:fixed;top:16px;right:16px;background:#2563EB;color:#fff;border:none;border-radius:8px;padding:10px 20px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Noto Sans KR',sans-serif;z-index:999;}
-@media print{body{background:white;padding:0;}.a4{box-shadow:none;width:100%;}.print-btn{display:none;}}
-</style>
-</head>
-<body>
-<button class="print-btn" onclick="window.print()">🖨️ 인쇄하기</button>
-<div class="a4">
-  <div class="border-outer"></div><div class="border-inner"></div>
-  <div class="corner tl"></div><div class="corner tr"></div>
-  <div class="corner bl"></div><div class="corner br"></div>
-  <div class="deco-top">
-    <div class="deco-line"></div><div class="deco-diamond"></div>
-    <div class="deco-text">디지털 윤리 주간</div>
-    <div class="deco-diamond"></div><div class="deco-line"></div>
-  </div>
-  <div class="school-area">
-    <div class="school-emblem">🏫</div>
-    <div class="school-name">화 천 중 학 교</div>
-  </div>
-  <div class="main-title">다 짐 서</div>
-  <div class="sub-title">스 마 트 폰 사 용 약 속</div>
-  <div class="divider"><div class="dl"></div><div class="dc"></div><div class="dl"></div></div>
-  <div class="student-info">
-    <span class="gc">${s.grade || '-'}학년 ${s.classNum || '-'}반 ${s.number || '-'}번 &nbsp; ${s.name || ''}</span> 학생의 가족
-  </div>
-  <div class="pledge-body">
-    우리 가족은 스마트폰이 우리의 소통을 방해하지 않도록<br>
-    <strong>함께 의논하여 정한 아래의 약속</strong>을 성실히 지킬 것을<br>
-    온 마음을 다해 다짐합니다.
-  </div>
-  <div class="rules-wrap">
-    <div class="rules-label">✦ 우리 가족의 스마트폰 약속 ✦</div>
-    <div class="rule-row"><div class="rule-num">1</div><span>${rules[0] || '(규칙 없음)'}</span></div>
-    <div class="rule-row"><div class="rule-num">2</div><span>${rules[1] || '(규칙 없음)'}</span></div>
-  </div>
-  <div class="date-area">${dateStr}</div>
-  <div class="sig-area">${sigBoxes || '<p style="color:#aaa;font-size:12px;">서명 없음</p>'}</div>
-  <div class="deco-bottom">
-    <div class="deco-line"></div><div class="deco-diamond"></div>
-    <div class="deco-text">화천중학교장</div>
-    <div class="deco-diamond"></div><div class="deco-line"></div>
-  </div>
-</div>
-</body></html>`;
-
-  const w = window.open('', '_blank');
-  w.document.write(pledgeHTML);
-  w.document.close();
-}
-</script>
-<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js">
-</script>
-<script src="firebase.js">
-</script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+<script src="firebase.js"></script>
 
 <script>
 // ══ 비밀번호 설정 (여기서 변경하세요) ══
@@ -654,6 +536,121 @@ function renderCard(d, i) {
     </div>`;
 }
 
+
+// ══ 다짐서 새 창으로 열기 ══
+function openPledge(docId) {
+  const d = allData.find(x => x.id === docId);
+  if (!d) return;
+
+  const s = d.student || {};
+  const rules = d.rules || ['', ''];
+  const sigs = d.signatures || [];
+  const dateStr = d.createdAt?.toDate
+    ? d.createdAt.toDate().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' })
+    : new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' });
+
+  const sigBoxes = sigs.map(sig => `
+    <div class="sig-item">
+      <div class="sig-name-role">${sig.name || ''} (${sig.role || ''})</div>
+      <div class="sig-box"><img src="${sig.dataUrl || ''}" alt="서명"></div>
+      <div class="sig-label">서 명</div>
+    </div>`).join('');
+
+  const pledgeHTML = `<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>다짐서 - ${s.name || ''}</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#e8e8e8;display:flex;justify-content:center;padding:30px;}
+.a4{width:210mm;min-height:297mm;background:#fff;position:relative;display:flex;flex-direction:column;align-items:center;padding:14mm 16mm 12mm;box-shadow:0 4px 24px rgba(0,0,0,0.15);}
+.border-outer{position:absolute;inset:6mm;border:2.5px solid #1a3a6e;pointer-events:none;}
+.border-inner{position:absolute;inset:8.5mm;border:1px solid #1a3a6e;pointer-events:none;}
+.corner{position:absolute;width:18px;height:18px;border-color:#1a3a6e;border-style:solid;}
+.corner.tl{top:5mm;left:5mm;border-width:3px 0 0 3px;}
+.corner.tr{top:5mm;right:5mm;border-width:3px 3px 0 0;}
+.corner.bl{bottom:5mm;left:5mm;border-width:0 0 3px 3px;}
+.corner.br{bottom:5mm;right:5mm;border-width:0 3px 3px 0;}
+.deco-top{width:100%;display:flex;align-items:center;gap:8px;margin-bottom:6mm;margin-top:2mm;}
+.deco-line{flex:1;height:1.5px;background:#1a3a6e;}
+.deco-diamond{width:8px;height:8px;background:#1a3a6e;transform:rotate(45deg);flex-shrink:0;}
+.deco-text{font-family:'Noto Sans KR',sans-serif;font-size:9px;font-weight:500;color:#1a3a6e;letter-spacing:3px;white-space:nowrap;}
+.school-area{text-align:center;margin-bottom:4mm;}
+.school-emblem{font-size:32px;margin-bottom:2px;}
+.school-name{font-family:'Noto Sans KR',sans-serif;font-size:11px;color:#555;letter-spacing:2px;}
+.main-title{font-family:'Noto Serif KR',serif;font-size:34px;font-weight:900;color:#1a3a6e;letter-spacing:10px;text-align:center;margin-bottom:1mm;}
+.sub-title{font-family:'Noto Sans KR',sans-serif;font-size:11px;color:#888;letter-spacing:4px;text-align:center;margin-bottom:6mm;}
+.divider{width:80%;display:flex;align-items:center;gap:6px;margin-bottom:6mm;}
+.divider .dl{flex:1;height:1px;background:#ccc;}
+.divider .dc{width:5px;height:5px;border:1.5px solid #1a3a6e;transform:rotate(45deg);}
+.student-info{font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#333;letter-spacing:1px;margin-bottom:7mm;text-align:center;}
+.student-info .gc{font-size:15px;font-weight:700;color:#1a3a6e;}
+.pledge-body{font-family:'Noto Serif KR',serif;font-size:12.5px;color:#222;line-height:2;text-align:center;margin-bottom:8mm;word-break:keep-all;}
+.pledge-body strong{color:#1a3a6e;font-weight:700;}
+.rules-wrap{width:90%;border:1px solid #c8d4e8;border-radius:4px;background:#f7f9fd;padding:6mm 8mm;margin-bottom:8mm;}
+.rules-label{font-family:'Noto Sans KR',sans-serif;font-size:10px;font-weight:700;color:#1a3a6e;letter-spacing:2px;text-align:center;margin-bottom:4mm;padding-bottom:3mm;border-bottom:1px solid #c8d4e8;}
+.rule-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:4mm;font-family:'Noto Serif KR',serif;font-size:13px;color:#222;line-height:1.6;}
+.rule-row:last-child{margin-bottom:0;}
+.rule-num{font-family:'Noto Sans KR',sans-serif;font-size:11px;font-weight:700;color:#1a3a6e;background:#dde6f5;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.date-area{font-family:'Noto Sans KR',sans-serif;font-size:12px;color:#555;letter-spacing:2px;margin-bottom:7mm;text-align:center;}
+.sig-area{width:90%;display:flex;justify-content:center;gap:16mm;margin-bottom:6mm;flex-wrap:wrap;}
+.sig-item{display:flex;flex-direction:column;align-items:center;gap:3mm;}
+.sig-name-role{font-family:'Noto Sans KR',sans-serif;font-size:11px;color:#555;letter-spacing:1px;}
+.sig-box{width:28mm;height:16mm;border-bottom:1.5px solid #333;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px;}
+.sig-box img{max-width:26mm;max-height:14mm;object-fit:contain;}
+.sig-label{font-family:'Noto Sans KR',sans-serif;font-size:10px;color:#999;}
+.deco-bottom{width:100%;display:flex;align-items:center;gap:8px;margin-top:auto;}
+.print-btn{position:fixed;top:16px;right:16px;background:#2563EB;color:#fff;border:none;border-radius:8px;padding:10px 20px;font-size:14px;font-weight:700;cursor:pointer;font-family:sans-serif;z-index:999;}
+@media print{body{background:white;padding:0;}.a4{box-shadow:none;width:100%;}.print-btn{display:none;}}
+</style>
+</head>
+<body>
+<button class="print-btn" onclick="window.print()">🖨️ 인쇄하기</button>
+<div class="a4">
+  <div class="border-outer"></div><div class="border-inner"></div>
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+  <div class="deco-top">
+    <div class="deco-line"></div><div class="deco-diamond"></div>
+    <div class="deco-text">디지털 윤리 주간</div>
+    <div class="deco-diamond"></div><div class="deco-line"></div>
+  </div>
+  <div class="school-area">
+    <div class="school-emblem">🏫</div>
+    <div class="school-name">○ ○ 중 학 교</div>
+  </div>
+  <div class="main-title">다 짐 서</div>
+  <div class="sub-title">스 마 트 폰 사 용 약 속</div>
+  <div class="divider"><div class="dl"></div><div class="dc"></div><div class="dl"></div></div>
+  <div class="student-info">
+    <span class="gc">${s.grade || '-'}학년 ${s.classNum || '-'}반 ${s.number || '-'}번 &nbsp; ${s.name || ''}</span> 학생의 가족
+  </div>
+  <div class="pledge-body">
+    우리 가족은 스마트폰이 우리의 소통을 방해하지 않도록<br>
+    <strong>함께 의논하여 정한 아래의 약속</strong>을 성실히 지킬 것을<br>
+    온 마음을 다해 다짐합니다.
+  </div>
+  <div class="rules-wrap">
+    <div class="rules-label">✦ 우리 가족의 스마트폰 약속 ✦</div>
+    <div class="rule-row"><div class="rule-num">1</div><span>${rules[0] || '(규칙 없음)'}</span></div>
+    <div class="rule-row"><div class="rule-num">2</div><span>${rules[1] || '(규칙 없음)'}</span></div>
+  </div>
+  <div class="date-area">${dateStr}</div>
+  <div class="sig-area">${sigBoxes || '<p style="color:#aaa;font-size:12px;">서명 없음</p>'}</div>
+  <div class="deco-bottom">
+    <div class="deco-line"></div><div class="deco-diamond"></div>
+    <div class="deco-text">○○중학교장</div>
+    <div class="deco-diamond"></div><div class="deco-line"></div>
+  </div>
+</div>
+</body></html>`;
+
+  const w = window.open('', '_blank');
+  w.document.write(pledgeHTML);
+  w.document.close();
+}
 </script>
 </body>
 </html>
